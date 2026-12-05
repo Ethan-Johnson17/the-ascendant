@@ -198,7 +198,23 @@ three parts:
 **Bookmarked for review (product owner, 2026-11-17):** "go deeper" starts as harder checks on the
 same lessons. Revisit later whether AI courses should also get new, deeper lessons from further
 sources.
-## Phase 6 — First playable campaign: History / Ancient Mesopotamia — *Not started*
+## Phase 6 — First playable campaign: History / Ancient Mesopotamia — *In progress (decisions made 2026-11-29)*
+Decided by the product owner 2026-11-29: build **all 8** missing skills, in batches of 2–3 (one pull
+request each); sources are museums, universities and encyclopedias (each opened and checked before
+it is cited), with translated ancient texts as primary sources; the product owner reviews each batch
+by playing it in the game, and each pull request lists every lesson's sources; first, a **new test
+hero** plays the existing course to the first boss, so problems show up before new content is written.
+
+| Item | Status |
+|---|---|
+| Journey test: a new test hero from character creation to the Apprentice boss, on the existing geography and farming lessons (the product owner's own account is not changed) | Day 1 done 2026-12-04 (4 lessons, both checks passed once, 4 small fixes); day 2 (second passes and the boss) still to do |
+| Themed bosses: each named boss tests its own few skills and opens when they are ready (decided 2026-11-29; rule change to be described to the product owner before it is built) | Planned |
+| Batch 1: city-states and government, law (Hammurabi) | Planned |
+| Batch 2: trade, military | Planned |
+| Batch 3: religion and culture, source analysis | Planned |
+| Batch 4: chronology, cause and effect | Planned |
+| Final journey test: character creation to boss victory on the full course | Planned |
+
 ## Phase 7 — Presentation and cinematics — *Not started*
 ## Phase 8 — Testing and release preparation — *Not started*
 

@@ -1,5 +1,34 @@
 # Development Log
 
+## 2026-12-04 — Phase 6 journey test, day 1, and fixes
+
+**Played live** on a separate test account (hero "Old One", Elf Wizard): began Mesopotamia, completed
+all 4 lessons (+10 XP each), passed the geography check 5/5 and the farming check 4/5 with the real
+Examiner (AI) marking the written answers. The written farming answer missed one rubric point, so
+the concept went to the Weakness Bank and a review quest opened, as designed. 4 learning quests
+completed by themselves. 230 XP in total; character and campaign totals agree.
+
+**Fixed:**
+- Old development notes shown to players ("Quests and bosses arrive in Phase 5", "Phase 5",
+  "Active from Phase 5", "Lessons in Phase 6", "Phase 2" in Settings) replaced with player wording.
+  The Inventory now says equipment powers are planned for a later update (they aren't designed yet).
+- The Progression Advisor suggested retaking a check just passed, though a pass within 20 hours
+  can't count. It now suggests a check only when a pass taken now would count
+  (`nextPassCountsAt` in `src/engine/learning/mastery.ts`, used by `planNextSteps`); when the player
+  is only waiting, it says when checks count again.
+- The quests banner ("2 quests complete" while 4 were listed) was correct (it shows quests finished
+  since the last visit); it now says "just completed".
+
+**Checked, no change:** answer choices are a labelled radio group; the browser tool only lists
+controls on screen, which is why they seemed missing.
+
+## 2026-11-29 — Phase 6 started: decisions
+
+**Product owner decisions:** all 8 missing Mesopotamia skills, in batches; sources from museums,
+universities and encyclopedias (checked before citing), translated ancient texts as primary sources;
+review by playing each batch in the game; a new test hero plays the existing course to the first
+boss before new lessons are written; themed bosses by topic (rule change to be described first).
+
 ## 2026-11-28 — Phase 5 Part C3: talk with characters (Phase 5 complete)
 
 **Product owner decisions (2026-11-28):** the Guide plus two people of the time for Mesopotamia

@@ -71,7 +71,7 @@ export default function CharacterSheetPage() {
             </div>
           </Panel>
 
-          <Panel eyebrow="Encounter features" title="Trait and ability" actions={<Badge tone="arcane">Active from Phase 5</Badge>}>
+          <Panel eyebrow="Encounter features" title="Trait and ability" actions={<Badge tone="arcane">Used in boss battles</Badge>}>
             <ul className="space-y-4">
               {race && (
                 <Feature icon={<Shield className="size-5" aria-hidden />} source={`${race.name} trait`} name={race.trait.name} text={race.trait.description} />

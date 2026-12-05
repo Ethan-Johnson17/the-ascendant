@@ -51,7 +51,7 @@ export default function QuestsPage() {
     <div className="space-y-6">
       {header(`${open.length} open · ${done.length} completed`)}
       {newlyCompleted.length > 0 && (
-        <Notice title={newlyCompleted.length === 1 ? 'Quest complete' : `${newlyCompleted.length} quests complete`}>
+        <Notice title={newlyCompleted.length === 1 ? 'Quest just completed' : `${newlyCompleted.length} quests just completed`}>
           <ul className="space-y-1">
             {newlyCompleted.map((q) => <li key={q.key} className="flex items-center gap-2"><Trophy className="size-4 text-gold-300" aria-hidden />{q.title}{q.xp > 0 ? ` · +${q.xp} XP` : ''}</li>)}
           </ul>

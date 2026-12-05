@@ -39,6 +39,15 @@ Run all automated tests: `npm test`
 
 ## Current results
 
+### 2026-12-04 — Phase 6 journey test, day 1
+Automated: **340 tests, 340 passing**; typecheck and production build clean. New tests: when the next
+pass would count (`nextPassCountsAt`), and the Advisor suggests a check only when a pass now would count.
+
+Live (test account): campaign begun; 4 lessons completed; geography check 5/5 and farming check 4/5
+with real Examiner marking; a missed rubric point went to the Weakness Bank; 4 quests completed;
+XP totals agree. After the fixes: the dashboard shows when checks count again (Saturday 3:48 PM,
+20 hours after the passes), and no development-phase labels remain on player screens.
+
 ### 2026-11-28 — Phase 5 Part C3 (talk with characters)
 Automated: **338 tests, 338 passing**; typecheck and production build clean.
 

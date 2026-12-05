@@ -122,7 +122,7 @@ export default function SettingsPage() {
           <SystemStatus />
         </Panel>
 
-        <p className="text-center text-xs text-smoke">The Ascendant · version {__APP_VERSION__} · Phase 2</p>
+        <p className="text-center text-xs text-smoke">The Ascendant · version {__APP_VERSION__}</p>
       </div>
 
       <ConfirmDialog

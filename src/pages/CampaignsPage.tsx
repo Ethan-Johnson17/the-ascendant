@@ -100,7 +100,7 @@ export default function CampaignsPage() {
                         <ul className="mt-2 space-y-1 text-sm text-ink">{t.plannedBosses.map((b) => <li key={b}>{b}</li>)}</ul>
                       </div>
                       <p className="text-xs text-smoke sm:col-span-2">
-                        Geography and agriculture lessons are ready now. The remaining competencies get their lessons in Phase 6.
+                        Geography and agriculture lessons are ready now. Lessons for the other competencies are being written.
                       </p>
                     </div>
                   </details>

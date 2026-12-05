@@ -35,7 +35,7 @@ export default function DashboardPage() {
     // Campaign XP only comes from lessons, checks and reviews, so any XP means a lesson was completed.
     { label: 'Complete your first lesson', done: player.campaigns.some((c) => c.campaignXp > 0) },
     { label: 'Pass a knowledge check on two different days to raise a competency', done: false, note: 'Shown on the campaign page' },
-    { label: 'Face your first boss', done: false, note: 'Phase 5' },
+    { label: 'Face your first boss', done: false, note: 'Shown on the campaign page' },
   ];
 
   return (
@@ -70,7 +70,7 @@ export default function DashboardPage() {
                 <Badge>{template.module}</Badge>
               </div>
               <LevelProgress totalXp={current.campaignXp} curve={defaultProgressionConfig.campaignLevels} label="Campaign" compact />
-              <p className="text-ash">Lessons and knowledge checks are ready. Quests and bosses arrive in Phase 5.</p>
+              <p className="text-ash">Read lessons, pass checks and finish quests to prepare for the boss at each stage.</p>
               <div className="flex flex-wrap gap-2">
                 <ButtonLink to={`/campaigns/${current.id}`} icon={<BookOpen className="size-4" aria-hidden />}>
                   Continue learning

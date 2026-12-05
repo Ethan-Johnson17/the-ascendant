@@ -20,7 +20,7 @@ export function QuestSummaryPanel({ campaignId }: { campaignId: string }) {
       {newlyCompleted.length > 0 && (
         <p className="mb-3 flex items-center gap-2 text-gold-200">
           <Trophy className="size-4" aria-hidden />
-          {newlyCompleted.length === 1 ? `Quest complete: ${newlyCompleted[0]!.title}` : `${newlyCompleted.length} quests complete`}
+          {newlyCompleted.length === 1 ? `Quest just completed: ${newlyCompleted[0]!.title}` : `${newlyCompleted.length} quests just completed`}
           {newlyCompleted.some((q) => q.xp > 0) ? ` (+${newlyCompleted.reduce((n, q) => n + q.xp, 0)} XP)` : ''}
         </p>
       )}

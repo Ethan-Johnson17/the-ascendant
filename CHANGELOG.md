@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Phase 6
+- The Progression Advisor no longer suggests retaking a check that can't count yet; it tells you
+  when checks count again.
+- Removed leftover development notes from player screens.
+- Quest banners now say "just completed".
+
 ## Unreleased — Phase 5 Part C3
 - Talk with characters: a "Talk" button on each campaign. Every course has the Guide; Mesopotamia
   also has the Scribe of Uruk and the Merchant of Ur.

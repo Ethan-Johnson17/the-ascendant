@@ -100,7 +100,7 @@ export default function CampaignPage() {
             </div>
           </div>
 
-          <CompetencyMatrix competencies={data.competencies} noContentLabel={template?.generated ? 'No lessons yet' : 'Lessons in Phase 6'} />
+          <CompetencyMatrix competencies={data.competencies} noContentLabel={template?.generated ? 'No lessons yet' : 'Lessons coming soon'} />
         </div>
       )}
     </LearningGate>

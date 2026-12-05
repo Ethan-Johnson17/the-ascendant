@@ -4,7 +4,8 @@
  * plan in friendlier words; it never chooses or reorders the steps.
  *
  * Priority: retention reviews that are due, then due Weakness Bank reviews, then the next lesson,
- * then the next check that moves a competency forward. At most `max` steps, no activity twice.
+ * then the next check that moves a competency forward, but only if a pass today would count (passes
+ * count only when far enough apart). At most `max` steps, no activity twice.
  */
 
 export type NextStepKind = 'review' | 'weakness' | 'lesson' | 'check';
@@ -40,7 +41,14 @@ export interface PlanCheck {
 export interface PlanInput {
   /** Every lesson and check, in curriculum order. */
   readonly activities: readonly (PlanLesson | PlanCheck)[];
-  readonly competencies: readonly { readonly id: string; readonly stage: number }[];
+  readonly competencies: readonly {
+    readonly id: string;
+    readonly stage: number;
+    /** When a new pass would next count toward the next stage; null or absent if one would count now. */
+    readonly passCountsFrom?: Date | null;
+  }[];
+  /** The time to plan for (default: now). */
+  readonly now?: Date;
   readonly weaknesses: readonly {
     readonly conceptTitle: string;
     readonly status: 'open' | 'resolved';
@@ -65,7 +73,12 @@ export function planNextSteps(input: PlanInput, max = 3): NextStep[] {
   const steps: NextStep[] = [];
   const used = new Set<string>();
   const byId = new Map(input.activities.map((a) => [a.id, a] as const));
-  const stageOf = new Map(input.competencies.map((c) => [c.id, c.stage] as const));
+  const now = input.now ?? new Date();
+  const comp = new Map(input.competencies.map((c) => [c.id, c] as const));
+  const movesNow = (c: PlanCheck, id: string) => {
+    const k = comp.get(id);
+    return c.targetStage === (k?.stage ?? 1) + 1 && (!k?.passCountsFrom || k.passCountsFrom.getTime() <= now.getTime());
+  };
   const add = (kind: NextStepKind, a: PlanLesson | PlanCheck, concept?: string) => {
     if (steps.length >= max || used.has(a.id)) return;
     used.add(a.id);
@@ -86,8 +99,8 @@ export function planNextSteps(input: PlanInput, max = 3): NextStep[] {
   const lesson = input.activities.find((a): a is PlanLesson => a.kind === 'lesson' && !a.completed);
   if (lesson) add('lesson', lesson);
 
-  // 4. The first unlocked check that would move one of its competencies to the next stage.
-  const forward = checks.find((c) => c.unlocked && c.competencyIds.some((id) => c.targetStage === (stageOf.get(id) ?? 1) + 1));
+  // 4. The first unlocked check whose pass, taken now, would count toward moving a competency forward.
+  const forward = checks.find((c) => c.unlocked && c.competencyIds.some((id) => movesNow(c, id)));
   if (forward) add('check', forward);
 
   return steps;

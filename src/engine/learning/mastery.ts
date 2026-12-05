@@ -28,6 +28,18 @@ export function countSpacedPasses(passTimes: readonly Date[], config: LearningCo
   return count;
 }
 
+/**
+ * When a new pass would next count toward the stage: the last counted pass plus
+ * `minHoursBetweenPasses`. Null if there is no pass yet (a pass would count now).
+ */
+export function nextPassCountsAt(passTimes: readonly Date[], config: LearningConfig = defaultLearningConfig): Date | null {
+  const sorted = [...passTimes].map((d) => d.getTime()).sort((a, b) => a - b);
+  const gap = config.mastery.minHoursBetweenPasses * HOUR_MS;
+  let last = -Infinity;
+  for (const t of sorted) if (t - last >= gap) last = t;
+  return last === -Infinity ? null : new Date(last + gap);
+}
+
 /** Whether a check written for `targetStage` may be taken by someone at `currentStage`. */
 export function checkUnlocked(currentStage: MasteryStage, targetStage: number): boolean {
   return targetStage <= currentStage + 1;

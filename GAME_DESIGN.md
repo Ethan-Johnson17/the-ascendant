@@ -504,6 +504,11 @@ The AI must not independently award victories or alter character statistics.
   checks. Each boss is harder than the last. Beating a boss never ends the course.
 - Consequence: a skill can't pass the next stage's gate on its own; every tested skill must reach
   the stage first. Progress already earned before bosses existed is kept.
+- **Themed bosses (product owner decision, 2026-11-29; not built yet):** an authored course may
+  name bosses that each test a few related skills (Mesopotamia: the Challenge of the Floodplain,
+  the Rival City-States, the Crisis of the Kingdom, the Fall of an Empire), each opening when its
+  own skills are ready, instead of one boss testing every skill. The exact rule change will be
+  described and approved before it is built; until then the rule above applies.
 - **Resolve:** the player starts a boss battle with **3 Resolve** (Dwarves 4). Each wrong answer costs
   1; at 0 the player is defeated. Getting through every round wins. Race traits and class abilities
   act on Resolve, rounds and questions as listed in "Race, class and background effects".

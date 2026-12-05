@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { addDays, defaultLearningConfig, HOUR_MS } from './config.ts';
 import { validateCurriculum, type AssessmentItem, type Curriculum } from './curriculum.ts';
 import { gradeAttempt, gradeItem, publicItem, type WrittenMark } from './grading.ts';
-import { countSpacedPasses, decideMastery } from './mastery.ts';
+import { countSpacedPasses, decideMastery, nextPassCountsAt } from './mastery.ts';
 import { applyRetentionResult, freshRetention, retentionStatus } from './retention.ts';
 import { applyAnswerToWeakness, reviewPriority, type WeaknessState } from './weakness.ts';
 import { recommendDifficulty, selectItems } from './difficulty.ts';
@@ -124,6 +124,12 @@ describe('mastery requires evidence on separate days', () => {
     assert.equal(countSpacedPasses([hours(0), hours(1), hours(19)]), 1);
     assert.equal(countSpacedPasses([hours(0), hours(20)]), 2);
     assert.equal(countSpacedPasses([hours(23), hours(0), hours(10)]), 2);
+  });
+
+  it('says when the next pass would count: 20 hours after the last counted pass', () => {
+    assert.equal(nextPassCountsAt([]), null, 'no pass yet: one would count now');
+    assert.equal(nextPassCountsAt([hours(0), hours(5)])!.getTime(), hours(20).getTime(), 'the uncounted pass at 5h does not move it');
+    assert.equal(nextPassCountsAt([hours(0), hours(21)])!.getTime(), hours(41).getTime());
   });
 
   it('advances one stage after two spaced passes, not after two same-day passes', () => {
@@ -417,6 +423,14 @@ describe('next steps (Progression Advisor plan)', () => {
     const steps = planNextSteps(input);
     assert.deepEqual(steps.map((s) => [s.kind, s.activityId]), [['review', 'c2'], ['weakness', 'c2b'], ['lesson', 'l2']]);
     assert.equal(steps[1]!.concept, 'Low');
+  });
+
+  it('suggests a check only when a pass taken now would count', () => {
+    const now = new Date('2026-12-04T20:00:00Z');
+    const waiting: PlanInput = { ...base, now, competencies: [{ id: 'geo', stage: 1, passCountsFrom: new Date('2026-12-05T16:00:00Z') }] };
+    assert.deepEqual(planNextSteps(waiting).map((s) => [s.kind, s.activityId]), [['lesson', 'l2']], 'passed less than 20 hours ago');
+    const ready: PlanInput = { ...waiting, now: new Date('2026-12-05T16:00:00Z') };
+    assert.deepEqual(planNextSteps(ready).map((s) => [s.kind, s.activityId]), [['lesson', 'l2'], ['check', 'c2']]);
   });
 
   it('is empty when everything available is done', () => {

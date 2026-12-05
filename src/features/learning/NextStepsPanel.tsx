@@ -5,6 +5,7 @@ import { Panel } from '../../components/ui/Panel.tsx';
 import { Badge } from '../../components/ui/Badge.tsx';
 import { Button, ButtonLink } from '../../components/ui/Button.tsx';
 import { Notice } from '../../components/ui/Notice.tsx';
+import { defaultLearningConfig } from '../../engine/learning/config.ts';
 import { planNextSteps, type NextStep, type NextStepKind, type PlanCheck, type PlanLesson } from '../../engine/learning/nextSteps.ts';
 import { createAiClient, type AdviceReply } from '../../services/ai/aiClient.ts';
 import type { CampaignLearning } from '../../services/learning/learningData.ts';
@@ -20,7 +21,7 @@ export function nextStepsFor(data: CampaignLearning, max = 3): NextStep[] {
           ? { kind: 'lesson', id: a.id, key: a.key, title: a.title, completed: a.completed }
           : { kind: 'assessment', id: a.id, key: a.key, title: a.title, competencyIds: a.competencyIds, targetStage: a.targetStage, unlocked: a.unlocked, reviewDue: a.reviewDue },
       ),
-      competencies: data.competencies.map((c) => ({ id: c.id, stage: c.stage })),
+      competencies: data.competencies.map((c) => ({ id: c.id, stage: c.stage, passCountsFrom: c.passCountsFrom })),
       weaknesses: data.weaknesses,
     },
     max,
@@ -50,6 +51,10 @@ export function NextStepsPanel({ campaignId }: { campaignId: string }) {
   const data = load.data;
   if (!data.hasCurriculum) return null;
   const steps = nextStepsFor(data);
+  // The earliest time a check pass would count again, if the player is only waiting on that.
+  const now = Date.now();
+  const waits = data.competencies.map((c) => c.passCountsFrom?.getTime() ?? 0).filter((t) => t > now);
+  const nextCount = waits.length ? new Date(Math.min(...waits)) : null;
   const reply = advice.state === 'ready' ? advice.reply : null;
   // An explanation belongs to the plan it was given for; if the plan changed, drop it.
   const matches = reply && reply.advice.steps.length === steps.length && reply.advice.steps.every((s, i) => s.activityId === steps[i]!.activityId);
@@ -65,7 +70,11 @@ export function NextStepsPanel({ campaignId }: { campaignId: string }) {
   return (
     <Panel eyebrow="Progression Advisor" title="Next steps">
       {steps.length === 0 ? (
-        <p className="text-ash">You’re up to date: nothing is due and every available step is done. Reviews will come due over the next few days.</p>
+        <p className="text-ash">
+          {nextCount
+            ? `You’re up to date. Checks count again from ${nextCount.toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' })}: a pass only counts when it’s at least ${defaultLearningConfig.mastery.minHoursBetweenPasses} hours after the last one.`
+            : 'You’re up to date: nothing is due and every available step is done. Reviews will come due over the next few days.'}
+        </p>
       ) : (
         <div className="space-y-4">
           {matches && (

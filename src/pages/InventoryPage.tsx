@@ -15,7 +15,7 @@ export default function InventoryPage() {
   return (
     <div>
       <PageHeader eyebrow="Inventory" title="Your belongings" subtitle="Gear you carry on your adventures. Rewards from quests and bosses will appear here too." />
-      <Notice className="mb-6">Items have no effect in encounters yet. Equipment gains its powers when boss encounters arrive in Phase 5.</Notice>
+      <Notice className="mb-6">Items have no effect in boss battles yet. Equipment powers are planned for a later update.</Notice>
 
       {player.items.length === 0 ? (
         <Panel>

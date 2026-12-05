@@ -4,7 +4,7 @@ import { attributeIds, type AttributeId } from '../../engine/character/attribute
 import { masteryStages, type MasteryStage } from '../../engine/character/attributeGrowth.ts';
 import { certaintyLevels, sourceTypes, type Certainty } from '../../engine/learning/curriculum.ts';
 import { defaultLearningConfig, errorCategories, type DifficultyPreference, type ErrorCategory } from '../../engine/learning/config.ts';
-import { checkUnlocked, countSpacedPasses } from '../../engine/learning/mastery.ts';
+import { checkUnlocked, countSpacedPasses, nextPassCountsAt } from '../../engine/learning/mastery.ts';
 import { bossGateOpen } from '../../engine/encounters/boss.ts';
 import { retentionStatus, type RetentionStatus } from '../../engine/learning/retention.ts';
 import { isWeaknessDue, reviewPriority, type WeaknessState } from '../../engine/learning/weakness.ts';
@@ -139,6 +139,8 @@ export interface CompetencyView {
   readonly nextReviewAt: Date | null;
   /** Spaced passes so far toward the next stage, and how many are needed. */
   readonly towardNext: { readonly passes: number; readonly required: number } | null;
+  /** When a new pass would next count toward the next stage; null if one would count now (or none can). */
+  readonly passCountsFrom: Date | null;
   readonly hasContent: boolean;
   readonly openWeaknesses: number;
 }
@@ -352,6 +354,7 @@ export function buildCampaignLearning(p: Parsed, now: Date): CampaignLearning {
       retention: retentionStatus(retentionOf(c.id), now),
       nextReviewAt: progress.get(c.id)?.next_review_at ?? null,
       towardNext: canAdvance ? { passes: countSpacedPasses(passTimes, config), required: config.mastery.passesRequired } : null,
+      passCountsFrom: canAdvance ? nextPassCountsAt(passTimes, config) : null,
       hasContent: p.activities.some((a) => a.competency_ids.includes(c.id)),
       openWeaknesses: [...openWeak].filter((w) => codexRows.get(w)?.competency_ids.includes(c.id)).length,
     };
