@@ -261,7 +261,7 @@ const powerIcon: Record<string, typeof Zap> = { adaptable: Swords, keen_insight:
 function PowerBar({ powers, busy, onPower }: { powers: readonly PowerView[]; busy: boolean; onPower: (id: string) => void }) {
   if (powers.length === 0) return null;
   return (
-    <div className="flex flex-wrap gap-2" aria-label="Your powers">
+    <div role="group" className="flex flex-wrap gap-2" aria-label="Your powers">
       {powers.map((p) => {
         if (!p.active) return <Badge key={p.id} tone={p.used ? 'neutral' : 'arcane'}><Zap className="size-3" aria-hidden />{p.name}{p.used ? ' · used' : ' · ready'}</Badge>;
         const Icon = powerIcon[p.id] ?? Zap;

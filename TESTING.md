@@ -39,6 +39,14 @@ Run all automated tests: `npm test`
 
 ## Current results
 
+### 2026-12-07 — Phase 6 journey test, day 2 (complete journey)
+Automated: **340 tests, 340 passing**; typecheck and production build clean.
+
+Live (test account, real AI): second passes raised geography and farming to Apprentice; the
+Apprentice boss opened and was beaten (5 of 6, 2 Resolve left, one deliberate mistake); both
+powers worked; +200 XP once; Competent checks opened; XP totals agree (550). After the fix the
+dashboard's milestones all show done.
+
 ### 2026-12-04 — Phase 6 journey test, day 1
 Automated: **340 tests, 340 passing**; typecheck and production build clean. New tests: when the next
 pass would count (`nextPassCountsAt`), and the Advisor suggests a check only when a pass now would count.

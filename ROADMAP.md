@@ -207,7 +207,7 @@ hero** plays the existing course to the first boss, so problems show up before n
 
 | Item | Status |
 |---|---|
-| Journey test: a new test hero from character creation to the Apprentice boss, on the existing geography and farming lessons (the product owner's own account is not changed) | Day 1 done 2026-12-04 (4 lessons, both checks passed once, 4 small fixes); day 2 (second passes and the boss) still to do |
+| Journey test: a new test hero from character creation to the Apprentice boss, on the existing geography and farming lessons (the product owner's own account is not changed) | Completed 2026-12-07: character to Apprentice boss victory, played live with the real AI (fixes listed in the development log) |
 | Themed bosses: each named boss tests its own few skills and opens when they are ready (decided 2026-11-29; rule change to be described to the product owner before it is built) | Planned |
 | Batch 1: city-states and government, law (Hammurabi) | Planned |
 | Batch 2: trade, military | Planned |

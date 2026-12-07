@@ -10,6 +10,8 @@ import { Crest } from '../components/game/Crest.tsx';
 import { AttributeTile } from '../components/game/AttributeTile.tsx';
 import { LevelProgress } from '../features/progression/LevelProgress.tsx';
 import { NextStepsPanel } from '../features/learning/NextStepsPanel.tsx';
+import { useCampaignLearning } from '../features/learning/useCampaignLearning.ts';
+import { useBosses } from '../features/bosses/useBosses.ts';
 import { attributeIds } from '../engine/character/attributes.ts';
 import { currentCampaign } from '../engine/campaigns/campaigns.ts';
 import { defaultProgressionConfig } from '../engine/progression/config.ts';
@@ -29,14 +31,6 @@ export default function DashboardPage() {
   const template = current ? courseInfo(current.templateId) : null;
   const otherCount = player.campaigns.length - (current ? 1 : 0);
 
-  const road = [
-    { label: 'Create your character', done: true },
-    { label: 'Begin a campaign', done: player.campaigns.length > 0 },
-    // Campaign XP only comes from lessons, checks and reviews, so any XP means a lesson was completed.
-    { label: 'Complete your first lesson', done: player.campaigns.some((c) => c.campaignXp > 0) },
-    { label: 'Pass a knowledge check on two different days to raise a competency', done: false, note: 'Shown on the campaign page' },
-    { label: 'Face your first boss', done: false, note: 'Shown on the campaign page' },
-  ];
 
   return (
     <div className="space-y-6">
@@ -108,30 +102,7 @@ export default function DashboardPage() {
           )}
         </Panel>
 
-        {/* The road ahead */}
-        <Panel eyebrow="Your path" title="The road ahead">
-          <ol className="space-y-3">
-            {road.map((r) => (
-              <li key={r.label} className="flex items-start gap-3">
-                <span
-                  className={cn(
-                    'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border',
-                    r.done ? 'border-vital/60 bg-vital/15 text-vital' : 'border-iron text-smoke',
-                  )}
-                >
-                  {r.done ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : r.note ? <Lock className="size-3" aria-hidden /> : <Hourglass className="size-3" aria-hidden />}
-                </span>
-                <div>
-                  <p className={r.done ? 'text-ink' : 'text-ash'}>
-                    {r.label}
-                    <span className="sr-only">{r.done ? ' (done)' : ' (not yet)'}</span>
-                  </p>
-                  {r.note && <p className="text-xs text-smoke">{r.note}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Panel>
+        <RoadPanel campaignId={current?.id} />
       </div>
 
       <Panel
@@ -150,5 +121,51 @@ export default function DashboardPage() {
         </div>
       </Panel>
     </div>
+  );
+}
+
+/**
+ * "The road ahead": the first milestones, read from the current campaign's records. The engine
+ * decides stages and bosses; this only shows whether they have happened.
+ */
+function RoadPanel({ campaignId }: { campaignId: string | undefined }) {
+  const { player } = useGame();
+  const { load } = useCampaignLearning(campaignId);
+  const { load: bosses } = useBosses(campaignId);
+  const raised = load.state === 'ready' && load.data.competencies.some((c) => c.stage > 1);
+  const beaten = bosses.state === 'ready' && bosses.data.bosses.some((b) => b.status === 'won');
+  const where = campaignId ? 'In your current campaign' : 'Begin a campaign first';
+  const road = [
+    { label: 'Create your character', done: true },
+    { label: 'Begin a campaign', done: player.campaigns.length > 0 },
+    // Campaign XP only comes from lessons, checks and reviews, so any XP means a lesson was completed.
+    { label: 'Complete your first lesson', done: player.campaigns.some((c) => c.campaignXp > 0) },
+    { label: 'Pass a knowledge check on two different days to raise a competency', done: raised, note: where },
+    { label: 'Beat your first boss', done: beaten, note: where },
+  ];
+  return (
+    <Panel eyebrow="Your path" title="The road ahead">
+      <ol className="space-y-3">
+        {road.map((r) => (
+          <li key={r.label} className="flex items-start gap-3">
+            <span
+              className={cn(
+                'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border',
+                r.done ? 'border-vital/60 bg-vital/15 text-vital' : 'border-iron text-smoke',
+              )}
+            >
+              {r.done ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : r.note ? <Lock className="size-3" aria-hidden /> : <Hourglass className="size-3" aria-hidden />}
+            </span>
+            <div>
+              <p className={r.done ? 'text-ink' : 'text-ash'}>
+                {r.label}
+                <span className="sr-only">{r.done ? ' (done)' : ' (not yet)'}</span>
+              </p>
+              {r.note && !r.done && <p className="text-xs text-smoke">{r.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Panel>
   );
 }

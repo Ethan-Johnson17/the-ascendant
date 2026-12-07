@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased — Phase 6
+- The dashboard's "road ahead" now ticks off raising a skill and beating your first boss.
+- Boss stories no longer borrow names of real or legendary figures.
 - The Progression Advisor no longer suggests retaking a check that can't count yet; it tells you
   when checks count again.
 - Removed leftover development notes from player screens.

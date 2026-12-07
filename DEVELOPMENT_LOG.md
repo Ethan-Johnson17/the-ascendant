@@ -1,5 +1,34 @@
 # Development Log
 
+## 2026-12-07 — Phase 6 journey test, day 2: first boss beaten
+
+**Played live** on the test account: passed the geography check again (5/5, at Challenge
+difficulty, with a new matching question) and the farming check (5/5; the earlier weak spot's
+review counted). Both skills rose to **Apprentice**, and the Apprentice boss opened. The Strategist
+(AI) wrote the battle: 3 rounds, 6 questions, labelled "Story by the Strategist (AI)". Keen Insight
+(Elf) crossed out a wrong option; Arcane Recall (Wizard) opened the right Codex entry. One answer
+given wrong on purpose cost 1 Resolve and went to the Weakness Bank. **Victory** with 2 Resolve
+left: +200 XP, the Competent checks and mastery quests opened, and the boss-preparation quest
+moved to Competent. XP: 550 in total, character and campaign agree (lessons 40, checks 70,
+quests 240, boss 200).
+
+**Fixed:**
+- The dashboard's "The road ahead" always showed "Pass a check on two different days" and
+  "Face your first boss" as not done. They now read the current campaign's records (a skill above
+  Novice; a boss beaten), and the step is renamed "Beat your first boss".
+- The Strategist named the boss "Enkidu", a figure from the Epic of Gilgamesh, recast as a silt
+  monster. The prompt now says the boss is an invented figure, never named after a real person,
+  god, or figure from myths or epics. Not re-tested live (the next boss is the Competent one).
+- The powers bar is now a labelled group for screen readers.
+
+**Checked, no change:** the power buttons' names are read correctly (the browser tool showed
+their tooltip instead).
+
+**Noticed, for the product owner:** Intelligence still shows 1 and "Untested" with two
+Intelligence skills at Apprentice. That follows the approved rule (1 + points ÷ 3, so it needs 3
+points), but the word "Untested" is misleading once skills are proven. Also, the boss is still
+called "The Apprentice boss"; themed boss names come with the themed-boss rule.
+
 ## 2026-12-04 — Phase 6 journey test, day 1, and fixes
 
 **Played live** on a separate test account (hero "Old One", Elf Wizard): began Mesopotamia, completed
