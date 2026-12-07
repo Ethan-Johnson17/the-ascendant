@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultAttributeGrowth, deriveAttributes, type CompetencyStanding } from './attributeGrowth.ts';
+import { attributeProgress, defaultAttributeGrowth, deriveAttributes, type CompetencyStanding } from './attributeGrowth.ts';
 
 describe('deriveAttributes', () => {
   it('is all 1s with no demonstrated knowledge', () => {
@@ -28,6 +28,13 @@ describe('deriveAttributes', () => {
   it('caps at the configured maximum', () => {
     const many = Array.from({ length: 100 }, () => ({ attribute: 'cha' as const, masteryStage: 6 as const }));
     assert.equal(deriveAttributes(many).cha, defaultAttributeGrowth.maxScore);
+  });
+
+  it('shows progress toward the next score once any skill is proven', () => {
+    assert.deepEqual(attributeProgress(0), { kind: 'untested' });
+    assert.deepEqual(attributeProgress(2), { kind: 'rising', have: 2, need: 3, nextScore: 2 }, 'two Apprentice skills');
+    assert.deepEqual(attributeProgress(3), { kind: 'rising', have: 0, need: 3, nextScore: 3 });
+    assert.deepEqual(attributeProgress(1000), { kind: 'max' });
   });
 
   it('rejects impossible mastery stages', () => {

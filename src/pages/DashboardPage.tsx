@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Check, ChevronRight, Hourglass, Lock, Map, Pause } from 'lucide-react';
 import { useGame } from '../app/GameProvider.tsx';
+import { useAttributePoints } from '../features/character/useAttributePoints.ts';
 import { Panel } from '../components/ui/Panel.tsx';
 import { Badge } from '../components/ui/Badge.tsx';
 import { Button, ButtonLink } from '../components/ui/Button.tsx';
@@ -21,6 +22,7 @@ import { cn } from '../utils/cn.ts';
 
 export default function DashboardPage() {
   const { player, pauseCampaign } = useGame();
+  const points = useAttributePoints();
   const { courseInfo } = useCourses();
   const [pauseError, setPauseError] = useState<string | null>(null);
   const [pausing, setPausing] = useState(false);
@@ -116,7 +118,7 @@ export default function DashboardPage() {
       >
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {attributeIds.map((id) => (
-            <AttributeTile key={id} id={id} score={character.attributes[id]} signature={cls?.signatureAttributes.includes(id) ?? false} />
+            <AttributeTile key={id} id={id} score={character.attributes[id]} points={points?.[id]} signature={cls?.signatureAttributes.includes(id) ?? false} />
           ))}
         </div>
       </Panel>

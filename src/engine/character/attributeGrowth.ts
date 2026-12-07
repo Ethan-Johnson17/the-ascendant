@@ -56,3 +56,16 @@ export function deriveAttributes(standings: readonly CompetencyStanding[], confi
   }
   return scores;
 }
+
+/** How far an attribute is toward its next score, for display. */
+export type AttributeProgress =
+  | { readonly kind: 'untested' }
+  | { readonly kind: 'rising'; readonly have: number; readonly need: number; readonly nextScore: number }
+  | { readonly kind: 'max' };
+
+export function attributeProgress(points: number, config: AttributeGrowthConfig = defaultAttributeGrowth): AttributeProgress {
+  if (points <= 0) return { kind: 'untested' };
+  const score = Math.min(config.maxScore, config.startingScore + Math.floor(points / config.pointsPerScore));
+  if (score >= config.maxScore) return { kind: 'max' };
+  return { kind: 'rising', have: points % config.pointsPerScore, need: config.pointsPerScore, nextScore: score + 1 };
+}

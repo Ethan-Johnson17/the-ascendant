@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, Backpack, Feather, Lock, Shield, Sparkles } from 'lucide-react';
 import { useGame } from '../app/GameProvider.tsx';
+import { useAttributePoints } from '../features/character/useAttributePoints.ts';
 import { PageHeader } from '../components/ui/PageHeader.tsx';
 import { Panel } from '../components/ui/Panel.tsx';
 import { Badge } from '../components/ui/Badge.tsx';
@@ -16,6 +17,7 @@ import { achievements } from '../content/achievements.ts';
 
 export default function CharacterSheetPage() {
   const { player } = useGame();
+  const points = useAttributePoints();
   const { courseInfo } = useCourses();
   const character = player.character;
   if (!character) return null;
@@ -66,7 +68,7 @@ export default function CharacterSheetPage() {
             </p>
             <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {attributeIds.map((id) => (
-                <AttributeTile key={id} id={id} score={character.attributes[id]} detailed signature={cls?.signatureAttributes.includes(id) ?? false} />
+                <AttributeTile key={id} id={id} score={character.attributes[id]} points={points?.[id]} detailed signature={cls?.signatureAttributes.includes(id) ?? false} />
               ))}
             </div>
           </Panel>

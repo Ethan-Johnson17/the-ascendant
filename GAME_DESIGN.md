@@ -106,6 +106,9 @@ These mappings must be explicitly defined in each campaign's competency framewor
 - **Default growth rule (tunable configuration):** each competency earns points by mastery stage
   (Novice 0, Apprentice 1, Competent 2, Proficient 3, Advanced 4, Expert 5). An attribute's score is
   1 + ⌊points from all competencies tied to it ÷ 3⌋, capped at 20.
+- **How it is shown (product owner decision, 2026-12-07):** an attribute with no points reads
+  "Untested"; once any tied skill is proven it shows progress, for example "2 of 3 points to 2";
+  at the cap it reads "Maximum".
 
 History pilot sub-skills (Ancient Mesopotamia):
 

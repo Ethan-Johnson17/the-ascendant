@@ -1,5 +1,6 @@
 import { attributeInfo } from '../../content/character/options.ts';
 import { isUntested, type AttributeId } from '../../engine/character/attributes.ts';
+import { attributeProgress } from '../../engine/character/attributeGrowth.ts';
 import { cn } from '../../utils/cn.ts';
 
 interface AttributeTileProps {
@@ -9,11 +10,19 @@ interface AttributeTileProps {
   detailed?: boolean;
   /** Class signature attribute (story flavour only). */
   signature?: boolean;
+  /** Points from competencies tied to this attribute; when given, the tile shows progress to the next score. */
+  points?: number | undefined;
 }
 
-export function AttributeTile({ id, score, detailed = false, signature = false }: AttributeTileProps) {
+export function AttributeTile({ id, score, detailed = false, signature = false, points }: AttributeTileProps) {
   const info = attributeInfo(id);
-  const untested = isUntested(score);
+  const progress = points === undefined ? null : attributeProgress(points);
+  const untested = progress ? progress.kind === 'untested' : isUntested(score);
+  const status = !progress
+    ? untested ? 'Untested' : 'Proven'
+    : progress.kind === 'untested' ? 'Untested'
+    : progress.kind === 'max' ? 'Maximum'
+    : `${progress.have} of ${progress.need} points to ${progress.nextScore}`;
   return (
     <div
       className={cn(
@@ -30,7 +39,7 @@ export function AttributeTile({ id, score, detailed = false, signature = false }
         <p className={cn('font-medium text-ink', detailed ? 'text-sm' : 'text-xs')}>{info.name}</p>
         {detailed && <p className="mt-0.5 text-sm text-ash">{info.summary}</p>}
         <p className={cn('text-[0.7rem] uppercase tracking-wider', untested ? 'text-smoke' : 'text-vital', detailed ? 'mt-1.5' : 'mt-0.5')}>
-          {untested ? 'Untested' : 'Proven'}
+          {status}
           {signature && detailed && <span className="text-gold-500"> · Class signature</span>}
         </p>
       </div>

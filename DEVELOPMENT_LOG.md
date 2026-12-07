@@ -1,5 +1,13 @@
 # Development Log
 
+## 2026-12-07 — Attribute progress on the tiles
+
+**Product owner decision:** show progress instead of "Untested" once a skill is proven.
+Built `attributeProgress` (`src/engine/character/attributeGrowth.ts`) and
+`useAttributePoints` (`src/features/character/useAttributePoints.ts`, reads the player's own skill
+stages in every campaign); the dashboard and character sheet tiles show it. Live: the test hero's
+Intelligence reads "2 of 3 points to 2"; the other five read "Untested".
+
 ## 2026-12-07 — Phase 6 journey test, day 2: first boss beaten
 
 **Played live** on the test account: passed the geography check again (5/5, at Challenge

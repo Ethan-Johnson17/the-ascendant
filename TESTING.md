@@ -39,6 +39,10 @@ Run all automated tests: `npm test`
 
 ## Current results
 
+### 2026-12-07 — Attribute progress
+Automated: **341 tests, 341 passing** (new: `attributeProgress`); typecheck and build clean. Live:
+Intelligence shows "2 of 3 points to 2" on the dashboard and character sheet.
+
 ### 2026-12-07 — Phase 6 journey test, day 2 (complete journey)
 Automated: **340 tests, 340 passing**; typecheck and production build clean.
 

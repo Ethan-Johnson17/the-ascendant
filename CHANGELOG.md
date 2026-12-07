@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased — Phase 6
+- Attributes show how close they are to rising (for example "2 of 3 points to 2") instead of
+  "Untested" once you've proven a skill.
 - The dashboard's "road ahead" now ticks off raising a skill and beating your first boss.
 - Boss stories no longer borrow names of real or legendary figures.
 - The Progression Advisor no longer suggests retaking a check that can't count yet; it tells you
